@@ -31,7 +31,7 @@
      Run `python3 verify/scripts/rehash_csp.py` after touching the script;
      verify/harnesses/sec013c.mjs and app/scripts/verify-native.mjs both fail
      loudly if the hash and the script have drifted apart. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self' 'sha256-iN7uYkwcT/HDQycWBmDyPa4oXvxby7g85cibdIt58xk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; manifest-src data:; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self' 'sha256-U+D04th6sBnJhcSTmH8wPWZLxjpKSlxuy5WbNZ0emOY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; manifest-src data:; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Little Journey Through Algeria</title>
 <meta name="description" content="An offline storybook app for children of the Algerian diaspora: 21 illustrated stories, the Arabic alphabet, and Algeria's regions in English, French and Arabic.">
 <!-- Offline, fully self-contained: single HTML file, data-URI manifest, all assets
@@ -1826,6 +1826,8 @@ document.addEventListener('visibilitychange',function(){ if(!document.hidden) sy
 
 /* 026: the welcome screen's Taous is the delivered hero, drawn by the engine like the rest */
 document.addEventListener('DOMContentLoaded',function(){ var h=document.getElementById('splashTaous'); if(h && !h.getAttribute('src')) h.src=artURI('cast/taous_hero'); });
+/* web build only: work offline after the first visit */
+if('serviceWorker' in navigator && (location.protocol==='https:' && /\.github\.io$/.test(location.hostname))) window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 /* ---------- screen router with Back history stack ---------- */
 let navStack=[];
 
